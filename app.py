@@ -3,7 +3,7 @@ import numpy as np
 import joblib
 import warnings
 warnings.filterwarnings("ignore")
-model=joblib.load(r"vid/best_model.pkl")
+model=joblib.load("best_model.pkl")
 
 st.title("Student Exam Score Predictor")
 
@@ -19,4 +19,5 @@ if st.button("Predict Exam Score"):
     prediction=model.predict(input_data)[0]
 
     prediction=max(0,min(100,prediction))
+
     st.success(f"Predicted Exam Score: {prediction:.2f}")
